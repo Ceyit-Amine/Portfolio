@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Full Stack Architecture Patterns - Blog</title>
+
+  <!-- Custom CSS Link -->
+  <link rel="stylesheet" href="../asstets/style.css">
+
+  <!-- Google font link -->
+  <link
+    href="https://fonts.googleapis.com/css?family=Poppins:100,100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic"
+    rel="stylesheet" />
+
+  <style>
+    .blog-page {
+      min-height: 100vh;
+      background: var(--background-dark-100);
+      padding: 50px 70px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      color: var(--color-white-95);
+      font-size: var(--font-size-14);
+      transition: var(--transition-default);
+    }
+
+    .back-link:hover {
+      color: var(--background-orange);
+    }
+
+    .back-link ion-icon {
+      font-size: 20px;
+    }
+
+    .blog-header {
+      margin-bottom: 50px;
+    }
+
+    .blog-category-badge {
+      display: inline-block;
+      padding: 5px 15px;
+      background: var(--background-dark-80);
+      border: 1px solid var(--background-dark-70);
+      border-radius: 20px;
+      font-size: var(--font-size-12);
+      color: var(--background-orange);
+      margin-bottom: 20px;
+    }
+
+    .blog-title {
+      font-size: var(--font-size-48);
+      margin-bottom: 20px;
+      color: var(--color-white-95);
+      line-height: 1.2;
+    }
+
+    .blog-meta {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+      color: var(--color-white-70);
+      font-size: var(--font-size-14);
+    }
+
+    .blog-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .blog-meta-item ion-icon {
+      color: var(--background-orange);
+      font-size: 18px;
+    }
+
+    .blog-hero-img {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto 50px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .blog-hero-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .blog-content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .blog-content p {
+      font-size: var(--font-size-16);
+      line-height: 1.9;
+      color: var(--color-white-80);
+      margin-bottom: 20px;
+    }
+
+    .blog-content h2 {
+      font-size: var(--font-size-30);
+      margin: 40px 0 20px;
+      color: var(--color-white-95);
+      border-bottom: 2px solid var(--background-orange);
+      padding-bottom: 10px;
+    }
+
+    .blog-content h3 {
+      font-size: var(--font-size-24);
+      margin: 30px 0 15px;
+      color: var(--color-white-95);
+    }
+
+    .blog-content ul, .blog-content ol {
+      margin: 20px 0;
+      padding-left: 30px;
+    }
+
+    .blog-content li {
+      font-size: var(--font-size-16);
+      line-height: 1.9;
+      color: var(--color-white-80);
+      margin-bottom: 10px;
+    }
+
+    .blog-content code {
+      background: var(--background-dark-80);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: var(--font-size-14);
+      color: var(--background-orange);
+    }
+
+    .blog-content blockquote {
+      border-left: 4px solid var(--background-orange);
+      padding-left: 20px;
+      margin: 30px 0;
+      font-style: italic;
+      color: var(--color-white-70);
+    }
+
+    .highlight-box {
+      background: var(--background-dark-80);
+      border-left: 4px solid var(--background-orange);
+      padding: 20px;
+      margin: 30px 0;
+      border-radius: 5px;
+    }
+
+    @media screen and (max-width: 1024px) {
+      .blog-page {
+        padding: 80px 40px;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      .blog-page {
+        padding: 40px 20px;
+      }
+
+      .blog-title {
+        font-size: 36px;
+      }
+
+      .blog-meta {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="blog-page">
+    <a href="../index.html" class="back-link">
+      <ion-icon name="arrow-back-outline"></ion-icon>
+      <span>Back to Blog</span>
+    </a>
+
+    <div class="blog-header">
+      <span class="blog-category-badge">Development</span>
+      <h1 class="blog-title">Modern Full Stack Architecture Patterns</h1>
+
+      <div class="blog-meta">
+        <div class="blog-meta-item">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <span>10 Dec 2024</span>
+        </div>
+        <div class="blog-meta-item">
+          <ion-icon name="time-outline"></ion-icon>
+          <span>10 min read</span>
+        </div>
+        <div class="blog-meta-item">
+          <ion-icon name="person-outline"></ion-icon>
+          <span>Amine Ben Aouama</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="blog-hero-img">
+      <img src="Modern Full Stack Architecture Patterns.png" alt="Full Stack Architecture">
+    </div>
+
+    <div class="blog-content">
+      <p>
+        Modern web applications require sophisticated architecture patterns that can handle
+        complexity, scale, and maintainability. As full stack developers, understanding these
+        patterns is crucial for building robust and scalable applications. This article explores
+        the most effective architecture patterns used in modern web development.
+      </p>
+
+      <h2>1. MVC (Model-View-Controller)</h2>
+      <p>
+        The MVC pattern separates an application into three interconnected components: Model
+        (data and business logic), View (user interface), and Controller (handles user input and
+        coordinates between Model and View).
+      </p>
+
+      <div class="highlight-box">
+        <strong>Benefits:</strong>
+        <ul>
+          <li>Separation of concerns</li>
+          <li>Easier maintenance and testing</li>
+          <li>Reusable components</li>
+          <li>Clear code organization</li>
+        </ul>
+      </div>
+
+      <h2>2. RESTful API Architecture</h2>
+      <p>
+        REST (Representational State Transfer) is a stateless architectural style that uses
+        standard HTTP methods. RESTful APIs provide a clean, scalable way to build web services
+        that can be consumed by various clients.
+      </p>
+
+      <h3>Key Principles:</h3>
+      <ul>
+        <li>Stateless communication</li>
+        <li>Resource-based URLs</li>
+        <li>Standard HTTP methods (GET, POST, PUT, DELETE)</li>
+        <li>JSON/XML data formats</li>
+        <li>Cacheable responses</li>
+      </ul>
+
+      <h2>3. Microservices Architecture</h2>
+      <p>
+        Microservices break down applications into small, independent services that communicate
+        over well-defined APIs. Each service is responsible for a specific business function
+        and can be developed, deployed, and scaled independently.
+      </p>
+
+      <h2>4. Serverless Architecture</h2>
+      <p>
+        Serverless architecture allows developers to build and run applications without managing
+        servers. Functions are executed in response to events, and you only pay for the compute
+        time you consume.
+      </p>
+
+      <blockquote>
+        "The best architecture is the one that fits your specific needs. There's no one-size-fits-all
+        solution in software development."
+      </blockquote>
+
+      <h2>5. JAMstack Architecture</h2>
+      <p>
+        JAMstack (JavaScript, APIs, Markup) is a modern architecture that pre-renders sites at
+        build time, serving static files from a CDN. This approach offers better performance,
+        security, and scalability.
+      </p>
+
+      <h3>Components:</h3>
+      <ul>
+        <li><strong>JavaScript:</strong> Dynamic functionality handled by client-side JavaScript</li>
+        <li><strong>APIs:</strong> Server-side processes abstracted into reusable APIs</li>
+        <li><strong>Markup:</strong> Pre-built markup served as static files</li>
+      </ul>
+
+      <h2>6. Component-Based Architecture</h2>
+      <p>
+        Modern frontend frameworks like React, Vue, and Angular promote component-based architecture.
+        This pattern encourages building applications from reusable, self-contained components that
+        manage their own state and behavior.
+      </p>
+
+      <h2>7. Layered Architecture</h2>
+      <p>
+        Layered architecture organizes code into horizontal layers, each with specific
+        responsibilities. Common layers include presentation, business logic, data access, and
+        database layers.
+      </p>
+
+      <h2>Choosing the Right Pattern</h2>
+      <p>
+        The choice of architecture pattern depends on various factors including project size,
+        team structure, scalability requirements, and technology stack. Small projects might
+        benefit from MVC, while large-scale applications might require microservices.
+      </p>
+
+      <h2>Conclusion</h2>
+      <p>
+        Understanding modern architecture patterns is essential for building maintainable, scalable
+        applications. Each pattern has its strengths and use cases. The key is to choose the pattern
+        that best fits your project's requirements and team's expertise.
+      </p>
+
+      <p>
+        As the web development landscape continues to evolve, new patterns emerge. Stay updated
+        with industry trends and be ready to adapt your architecture as your application grows
+        and requirements change.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Check for saved theme preference or default to 'dark'
+    const currentTheme = localStorage.getItem('theme') || 'dark';
+
+    // Apply the theme on page load
+    if (currentTheme === 'light') {
+      document.body.classList.add('light-mode');
+    }
+  </script>
+
+  <!-- ionicon CDN -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

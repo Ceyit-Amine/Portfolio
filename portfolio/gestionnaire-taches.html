@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestionnaire de Taches - Portfolio</title>
+
+  <!-- Custom CSS Link -->
+  <link rel="stylesheet" href="../asstets/style.css">
+
+  <!-- Google font link -->
+  <link
+    href="https://fonts.googleapis.com/css?family=Poppins:100,100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic"
+    rel="stylesheet" />
+
+  <style>
+    .project-page {
+      min-height: 100vh;
+      background: var(--background-dark-100);
+      padding: 50px 70px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      color: var(--color-white-95);
+      font-size: var(--font-size-14);
+      transition: var(--transition-default);
+    }
+
+    .back-link:hover {
+      color: var(--background-orange);
+    }
+
+    .back-link ion-icon {
+      font-size: 20px;
+    }
+
+    .project-header {
+      margin-bottom: 50px;
+    }
+
+    .project-title {
+      font-size: var(--font-size-48);
+      margin-bottom: 10px;
+      color: var(--color-white-95);
+    }
+
+    .project-subtitle {
+      font-size: var(--font-size-18);
+      color: var(--color-white-70);
+      margin-bottom: 20px;
+    }
+
+    .project-meta {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--color-white-80);
+      font-size: var(--font-size-14);
+    }
+
+    .meta-item ion-icon {
+      color: var(--background-orange);
+      font-size: 18px;
+    }
+
+    .project-hero-img {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto 50px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .project-hero-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .project-content {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .content-section {
+      margin-bottom: 50px;
+    }
+
+    .content-section h2 {
+      font-size: var(--font-size-24);
+      margin-bottom: 20px;
+      color: var(--color-white-95);
+    }
+
+    .content-section p {
+      font-size: var(--font-size-16);
+      line-height: 1.8;
+      color: var(--color-white-80);
+      margin-bottom: 15px;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .tech-badge {
+      padding: 8px 20px;
+      background: var(--background-dark-80);
+      border: 1px solid var(--background-dark-70);
+      border-radius: 20px;
+      font-size: var(--font-size-14);
+      color: var(--color-white-95);
+      transition: var(--transition-default);
+    }
+
+    .tech-badge:hover {
+      background: var(--background-orange);
+      border-color: var(--background-orange);
+      color: var(--background-dark-90);
+    }
+
+    .features-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .features-list li {
+      padding: 15px 0;
+      padding-left: 30px;
+      position: relative;
+      color: var(--color-white-80);
+      font-size: var(--font-size-16);
+      line-height: 1.8;
+      border-bottom: 1px solid var(--background-dark-70);
+    }
+
+    .features-list li:last-child {
+      border-bottom: none;
+    }
+
+    .features-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--background-orange);
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 30px;
+      background: var(--background-dark-80);
+      border: 2px solid var(--background-orange);
+      border-radius: 5px;
+      color: var(--color-white-95);
+      text-decoration: none;
+      font-size: var(--font-size-16);
+      transition: var(--transition-default);
+      margin-top: 20px;
+    }
+
+    .project-link:hover {
+      background: var(--background-orange);
+      color: var(--background-dark-90);
+    }
+
+    @media screen and (max-width: 1024px) {
+      .project-page {
+        padding: 80px 40px;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      .project-page {
+        padding: 40px 20px;
+      }
+
+      .project-title {
+        font-size: 36px;
+      }
+
+      .project-meta {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="project-page">
+    <a href="../index.html" class="back-link">
+      <ion-icon name="arrow-back-outline"></ion-icon>
+      <span>Back to Portfolio</span>
+    </a>
+
+    <div class="project-header">
+      <h1 class="project-title">Gestionnaire de Taches</h1>
+      <p class="project-subtitle">A modern task management application with intuitive UI</p>
+
+      <div class="project-meta">
+        <div class="meta-item">
+          <ion-icon name="folder-outline"></ion-icon>
+          <span>Web Development</span>
+        </div>
+        <div class="meta-item">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <span>2024</span>
+        </div>
+        <div class="meta-item">
+          <ion-icon name="checkmark-done-outline"></ion-icon>
+          <span>Frontend</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-hero-img">
+      <img src="Gestionnaire de Taches/Gestionnaire de Taches.png" alt="Gestionnaire de Taches">
+    </div>
+
+    <div class="project-content">
+      <div class="content-section">
+        <h2>Project Overview</h2>
+        <p>
+          Gestionnaire de Taches (Task Manager) is a modern, user-friendly task management application
+          designed to help users organize and track their daily tasks efficiently. This project demonstrates
+          proficiency in front-end development, user interface design, and interactive web applications.
+        </p>
+        <p>
+          The application provides a seamless experience for creating, organizing, and managing tasks
+          with a focus on simplicity and usability. Built with modern web technologies, it offers a
+          clean and intuitive interface that makes task management effortless.
+        </p>
+      </div>
+
+      <div class="content-section">
+        <h2>Key Features</h2>
+        <ul class="features-list">
+          <li>Add, edit, and delete tasks easily</li>
+          <li>Mark tasks as complete or incomplete</li>
+          <li>Task prioritization and categorization</li>
+          <li>Local storage for data persistence</li>
+          <li>Responsive design for all devices</li>
+          <li>Clean and modern user interface</li>
+          <li>Task filtering and search functionality</li>
+          <li>Drag and drop task reordering</li>
+          <li>Due date management</li>
+          <li>Task status tracking</li>
+        </ul>
+      </div>
+
+      <div class="content-section">
+        <h2>Technologies Used</h2>
+        <div class="tech-stack">
+          <span class="tech-badge">HTML5</span>
+          <span class="tech-badge">CSS3</span>
+          <span class="tech-badge">JavaScript</span>
+          <span class="tech-badge">LocalStorage API</span>
+          <span class="tech-badge">DOM Manipulation</span>
+          <span class="tech-badge">Responsive Design</span>
+        </div>
+      </div>
+
+      <div class="content-section">
+        <h2>User Experience</h2>
+        <p>
+          The application is designed with user experience as a top priority. The interface is clean
+          and uncluttered, making it easy for users to focus on their tasks. The application provides
+          immediate feedback for all user actions and maintains state using browser local storage.
+        </p>
+        <p>
+          The responsive design ensures that the application works seamlessly across all devices, from
+          desktop computers to mobile phones, providing a consistent experience regardless of screen size.
+        </p>
+      </div>
+
+      <div class="content-section">
+        <h2>Project Highlights</h2>
+        <p>
+          This Task Manager application showcases proficiency in vanilla JavaScript, DOM manipulation,
+          and modern web development practices. The project demonstrates understanding of event handling,
+          state management, and user interface design principles.
+        </p>
+        <p>
+          The codebase is well-organized and maintainable, following best practices for JavaScript
+          development and web application architecture. The application is fully functional and ready
+          for use.
+        </p>
+      </div>
+
+      <div class="content-section">
+        <h2>Live Demo</h2>
+        <p>
+          You can view and interact with the live application on GitHub Pages:
+        </p>
+        <a href="https://ceyit-amine.github.io/Gestionnaire-de-Taches/" target="_blank" rel="noopener noreferrer" class="project-link">
+          <ion-icon name="open-outline"></ion-icon>
+          <span>View Live Project</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme Toggle Script -->
+  <script>
+    // Check for saved theme preference or default to 'dark'
+    const currentTheme = localStorage.getItem('theme') || 'dark';
+
+    // Apply the theme on page load
+    if (currentTheme === 'light') {
+      document.body.classList.add('light-mode');
+    }
+  </script>
+
+  <!-- ionicon CDN -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

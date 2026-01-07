@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RESTful API Design Best Practices - Blog</title>
+
+  <!-- Custom CSS Link -->
+  <link rel="stylesheet" href="../asstets/style.css">
+
+  <!-- Google font link -->
+  <link
+    href="https://fonts.googleapis.com/css?family=Poppins:100,100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic"
+    rel="stylesheet" />
+
+  <style>
+    .blog-page {
+      min-height: 100vh;
+      background: var(--background-dark-100);
+      padding: 50px 70px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      color: var(--color-white-95);
+      font-size: var(--font-size-14);
+      transition: var(--transition-default);
+    }
+
+    .back-link:hover {
+      color: var(--background-orange);
+    }
+
+    .back-link ion-icon {
+      font-size: 20px;
+    }
+
+    .blog-header {
+      margin-bottom: 50px;
+    }
+
+    .blog-category-badge {
+      display: inline-block;
+      padding: 5px 15px;
+      background: var(--background-dark-80);
+      border: 1px solid var(--background-dark-70);
+      border-radius: 20px;
+      font-size: var(--font-size-12);
+      color: var(--background-orange);
+      margin-bottom: 20px;
+    }
+
+    .blog-title {
+      font-size: var(--font-size-48);
+      margin-bottom: 20px;
+      color: var(--color-white-95);
+      line-height: 1.2;
+    }
+
+    .blog-meta {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+      color: var(--color-white-70);
+      font-size: var(--font-size-14);
+    }
+
+    .blog-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .blog-meta-item ion-icon {
+      color: var(--background-orange);
+      font-size: 18px;
+    }
+
+    .blog-hero-img {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto 50px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .blog-hero-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .blog-content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .blog-content p {
+      font-size: var(--font-size-16);
+      line-height: 1.9;
+      color: var(--color-white-80);
+      margin-bottom: 20px;
+    }
+
+    .blog-content h2 {
+      font-size: var(--font-size-30);
+      margin: 40px 0 20px;
+      color: var(--color-white-95);
+      border-bottom: 2px solid var(--background-orange);
+      padding-bottom: 10px;
+    }
+
+    .blog-content h3 {
+      font-size: var(--font-size-24);
+      margin: 30px 0 15px;
+      color: var(--color-white-95);
+    }
+
+    .blog-content ul, .blog-content ol {
+      margin: 20px 0;
+      padding-left: 30px;
+    }
+
+    .blog-content li {
+      font-size: var(--font-size-16);
+      line-height: 1.9;
+      color: var(--color-white-80);
+      margin-bottom: 10px;
+    }
+
+    .blog-content code {
+      background: var(--background-dark-80);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: var(--font-size-14);
+      color: var(--background-orange);
+    }
+
+    .blog-content pre {
+      background: var(--background-dark-80);
+      padding: 20px;
+      border-radius: 5px;
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+
+    .blog-content pre code {
+      background: transparent;
+      padding: 0;
+      color: var(--color-white-80);
+    }
+
+    .blog-content blockquote {
+      border-left: 4px solid var(--background-orange);
+      padding-left: 20px;
+      margin: 30px 0;
+      font-style: italic;
+      color: var(--color-white-70);
+    }
+
+    .highlight-box {
+      background: var(--background-dark-80);
+      border-left: 4px solid var(--background-orange);
+      padding: 20px;
+      margin: 30px 0;
+      border-radius: 5px;
+    }
+
+    @media screen and (max-width: 1024px) {
+      .blog-page {
+        padding: 80px 40px;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      .blog-page {
+        padding: 40px 20px;
+      }
+
+      .blog-title {
+        font-size: 36px;
+      }
+
+      .blog-meta {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="blog-page">
+    <a href="../index.html" class="back-link">
+      <ion-icon name="arrow-back-outline"></ion-icon>
+      <span>Back to Blog</span>
+    </a>
+
+    <div class="blog-header">
+      <span class="blog-category-badge">API</span>
+      <h1 class="blog-title">RESTful API Design Best Practices</h1>
+
+      <div class="blog-meta">
+        <div class="blog-meta-item">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <span>05 Dec 2024</span>
+        </div>
+        <div class="blog-meta-item">
+          <ion-icon name="time-outline"></ion-icon>
+          <span>12 min read</span>
+        </div>
+        <div class="blog-meta-item">
+          <ion-icon name="person-outline"></ion-icon>
+          <span>Amine Ben Aouama</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="blog-hero-img">
+      <img src="RESTful API Design Best Practices.avif" alt="RESTful API Design">
+    </div>
+
+    <div class="blog-content">
+      <p>
+        Designing a well-structured RESTful API is crucial for building scalable and maintainable
+        web applications. A good API design makes it easy for developers to understand and use
+        your service, while a poor design can lead to confusion, errors, and increased development
+        time. This article covers essential best practices for RESTful API design.
+      </p>
+
+      <h2>1. Use Nouns, Not Verbs</h2>
+      <p>
+        RESTful APIs should use nouns to represent resources, not verbs. The HTTP methods (GET,
+        POST, PUT, DELETE) already indicate the action being performed.
+      </p>
+
+      <div class="highlight-box">
+        <strong>Good:</strong>
+        <ul>
+          <li><code>GET /api/users</code> - Get all users</li>
+          <li><code>GET /api/users/123</code> - Get user with ID 123</li>
+          <li><code>POST /api/users</code> - Create a new user</li>
+          <li><code>PUT /api/users/123</code> - Update user 123</li>
+          <li><code>DELETE /api/users/123</code> - Delete user 123</li>
+        </ul>
+        <strong>Bad:</strong>
+        <ul>
+          <li><code>GET /api/getUsers</code></li>
+          <li><code>POST /api/createUser</code></li>
+        </ul>
+      </div>
+
+      <h2>2. Use Plural Nouns for Collections</h2>
+      <p>
+        Use plural nouns for resource collections to maintain consistency and clarity. This makes
+        the API more intuitive and follows REST conventions.
+      </p>
+
+      <h2>3. Use Proper HTTP Status Codes</h2>
+      <p>
+        HTTP status codes provide important information about the result of an API request. Use
+        them correctly to help clients understand what happened.
+      </p>
+
+      <h3>Common Status Codes:</h3>
+      <ul>
+        <li><strong>200 OK:</strong> Successful GET, PUT, or PATCH request</li>
+        <li><strong>201 Created:</strong> Successful POST request that created a resource</li>
+        <li><strong>204 No Content:</strong> Successful DELETE request</li>
+        <li><strong>400 Bad Request:</strong> Invalid request syntax</li>
+        <li><strong>401 Unauthorized:</strong> Authentication required</li>
+        <li><strong>403 Forbidden:</strong> Access denied</li>
+        <li><strong>404 Not Found:</strong> Resource doesn't exist</li>
+        <li><strong>500 Internal Server Error:</strong> Server error</li>
+      </ul>
+
+      <h2>4. Version Your API</h2>
+      <p>
+        API versioning allows you to make changes without breaking existing clients. Include the
+        version in the URL path or as a header.
+      </p>
+
+      <blockquote>
+        Example: <code>/api/v1/users</code> or <code>/api/v2/users</code>
+      </blockquote>
+
+      <h2>5. Use Consistent Response Formats</h2>
+      <p>
+        Maintain a consistent response structure across all endpoints. This makes it easier for
+        clients to parse and handle responses.
+      </p>
+
+      <h2>6. Implement Pagination</h2>
+      <p>
+        For endpoints that return collections, implement pagination to limit the number of
+        results returned. This improves performance and reduces bandwidth usage.
+      </p>
+
+      <h2>7. Use Filtering, Sorting, and Searching</h2>
+      <p>
+        Allow clients to filter, sort, and search resources using query parameters. This provides
+        flexibility and reduces the need for multiple endpoints.
+      </p>
+
+      <h2>8. Handle Errors Gracefully</h2>
+      <p>
+        Provide clear, consistent error messages that help developers understand what went wrong
+        and how to fix it. Include error codes and detailed messages.
+      </p>
+
+      <h2>9. Use HTTPS</h2>
+      <p>
+        Always use HTTPS to encrypt data in transit. This is especially important for APIs that
+        handle sensitive information.
+      </p>
+
+      <h2>10. Document Your API</h2>
+      <p>
+        Comprehensive API documentation is essential. Use tools like Swagger/OpenAPI to generate
+        interactive documentation that developers can use to understand and test your API.
+      </p>
+
+      <h2>Conclusion</h2>
+      <p>
+        Following these RESTful API design best practices will help you create APIs that are
+        intuitive, maintainable, and developer-friendly. Remember that good API design is an
+        iterative process—gather feedback from API consumers and continuously improve your design.
+      </p>
+
+      <p>
+        The goal is to make your API so intuitive that developers can use it with minimal
+        documentation, while still providing comprehensive documentation for complex scenarios.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Check for saved theme preference or default to 'dark'
+    const currentTheme = localStorage.getItem('theme') || 'dark';
+
+    // Apply the theme on page load
+    if (currentTheme === 'light') {
+      document.body.classList.add('light-mode');
+    }
+  </script>
+
+  <!-- ionicon CDN -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>
