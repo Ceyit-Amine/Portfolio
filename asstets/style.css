@@ -1034,3 +1034,8 @@ button { cursor: pointer; background: transparent; border: 0; }
 .kernel strong {font:700 6cqw monospace;letter-spacing:0;color:#82fff4;margin-top:3cqw}
 .kernel span {color:#fff}
 .kernel small {font-family:monospace;letter-spacing:.12em}
+
+/* Keep illustrated articles and older photo covers aligned. */
+.blog-container a.blog-post { display: flex; flex-direction: column; background: var(--background-dark-80); }
+.blog-post .blog-img-box img { width: 100%; aspect-ratio: 2; object-fit: cover; }
+.blog-container a.blog-post:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }

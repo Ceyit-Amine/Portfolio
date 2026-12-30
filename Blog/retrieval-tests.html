@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can You Trust That Refund Citation? | Amine Ben Aouama</title>
+<meta name="description" content="“My parcel arrived damaged. What should I send?” A fluent answer giving a 30-day window sounds plausible. It also points to the wrong policy. In this small search engine, the first thing to test is the document ID.">
+<link rel="stylesheet" href="notes.css">
+</head>
+<body style="--ink:#bfa1ff">
+<main>
+<nav><a href="../index.html#blog">← All articles</a><a href="../index.html#portfolio">Projects ↗</a></nav>
+<article>
+<header><small>AI / RAG &nbsp; / &nbsp; <time datetime="2026-12-30">30 Dec 2026</time></small>
+<h1>Can You Trust That Refund Citation?</h1><p>“My parcel arrived damaged. What should I send?” A fluent answer giving a 30-day window sounds plausible. It also points to the wrong policy. In this small search engine, the first thing to test is the document ID.</p></header>
+<img width="960" height="480" src="retrieval-tests.svg" alt="Four policy sheets with the second sheet highlighted">
+<figure><ol class="flow"><li><strong>Question</strong><span>damaged photo</span></li><li><strong>Rank passages</strong><span>Compare weighted words with R1 through R4.</span></li><li><strong>Select R2</strong><span>Damaged items require a photo within seven days.</span></li><li><strong>Check the label</strong><span>Expected R2 and retrieved R2 agree.</span></li></ol>
+<figcaption>The example uses synthetic policies. The answer quotes the top passage, so you can inspect each step without a model or an API key.</figcaption></figure>
+<h2>Give the search engine a small exam</h2>
+<p>Policy search has four passages. R1 covers unopened goods, R2 damaged items, R3 card refunds and R4 downloads. The test pairs one question with each known answer. Run these commands in the repository.</p>
+<pre>python demo.py damaged photo
+python demo.py card refund timing
+python demo.py shattered parcel</pre>
+<p>The first two queries should return R2 and R3. The third returns <code>No evidence.</code> A person might connect “shattered” with “damaged”, but neither “shattered” nor “parcel” appears in the policy text.</p>
+<h2>Look at the ranking before rewriting the answer</h2>
+<p>The program lowercases words, counts them and gives more weight to terms that appear in fewer passages. It normalizes each vector and computes a dot product. This compares the direction of the word weights, so a long passage does not win just by containing more words.</p>
+<p>Only positive scores qualify. Try <code>python demo.py photo download</code>. Both R2 and R4 now have a reason to match. The program still prints a single citation. A real support agent might need to ask which product the customer means.</p>
+<h2>Read a perfect score carefully</h2>
+<p>Each test has one relevant passage. Recall@1 here is the fraction of questions whose first result is that passage. The recorded run scored 4 out of 4. Running the third command above still prints 1.0 because the score uses the fixed test set, separate from the question you typed.</p>
+<aside><h2>Try it yourself</h2><p>Add “shattered parcel” with expected label R2 to CASES. The baseline should fall to 4/5. Try a synonym mapping and test a different paraphrase before trusting the change.</p>
+<a href="https://github.com/Ceyit-Amine/policy-search">Lab source ↗</a> &nbsp; <a href="https://github.com/Ceyit-Amine/policy-search/blob/main/EVIDENCE.md">Test output ↗</a></aside>
+</article>
+<footer>Read next &nbsp; <a href="keyboard-to-screen.html">How a Keypress Reaches a Rust Kernel →</a></footer>
+</main></body></html>

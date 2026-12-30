@@ -9,8 +9,8 @@ on:
       runner:
         description: GitHub-hosted runner for this release
         type: choice
-        default: ubuntu-slim
-        options: [ubuntu-slim, ubuntu-24.04-arm, ubuntu-latest]
+        default: macos-15
+        options: [macos-15, ubuntu-slim, ubuntu-24.04-arm, ubuntu-latest]
 
 permissions:
   contents: read
@@ -19,12 +19,12 @@ permissions:
 
 concurrency:
   group: portfolio-static-release
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   publish:
     if: github.ref == 'refs/heads/main'
-    runs-on: ${{ inputs.runner == 'ubuntu-latest' && 'ubuntu-latest' || inputs.runner == 'ubuntu-24.04-arm' && 'ubuntu-24.04-arm' || 'ubuntu-slim' }}
+    runs-on: ${{ inputs.runner == 'ubuntu-latest' && 'ubuntu-latest' || inputs.runner == 'ubuntu-24.04-arm' && 'ubuntu-24.04-arm' || inputs.runner == 'ubuntu-slim' && 'ubuntu-slim' || 'macos-15' }}
     timeout-minutes: 10
     environment:
       name: github-pages

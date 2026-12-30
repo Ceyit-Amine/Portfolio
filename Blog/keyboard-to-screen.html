@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Keypress Reaches a Rust Kernel | Amine Ben Aouama</title>
+<meta name="description" content="When the prompt says RUST READY, the kernel can already write text. That tells us nothing about whether it can read a key. To test the other half, follow one lowercase “a” through the emulator.">
+<link rel="stylesheet" href="notes.css">
+</head>
+<body style="--ink:#65dbff">
+<main>
+<nav><a href="../index.html#blog">← All articles</a><a href="../index.html#portfolio">Projects ↗</a></nav>
+<article>
+<header><small>Rust / OS &nbsp; / &nbsp; <time datetime="2026-12-30">30 Dec 2026</time></small>
+<h1>How a Keypress Reaches a Rust Kernel</h1><p>When the prompt says RUST READY, the kernel can already write text. That tells us nothing about whether it can read a key. To test the other half, follow one lowercase “a” through the emulator.</p></header>
+<img width="960" height="480" src="keyboard-to-screen.svg" alt="A cyan terminal and a floating A keycap">
+<figure><ol class="flow"><li><strong>QEMU sends a key</strong><span>The test requests a press and release.</span></li><li><strong>Poll the controller</strong><span>Check bit 0 at port 0x64 before reading 0x60.</span></li><li><strong>Decode the byte</strong><span>Scan code 0x1e selects the first letter of asdfghjkl.</span></li><li><strong>Emit the character</strong><span>Write a VGA cell and mirror the byte to the debug port.</span></li></ol>
+<figcaption>The path in Key kernel uses polling and a small scan-code table. It runs inside QEMU.</figcaption></figure>
+<h2>Boot just far enough to print</h2>
+<p>The program has <code>#![no_std]</code> and <code>#![no_main]</code>. There is no terminal supplied by a host process. QEMU loads the Multiboot image, a short assembly entry point sets up a stack, and Rust writes the prompt one character at a time.</p>
+<h2>Separate a physical key from a character</h2>
+<p>The keyboard controller supplies a scan code. In this emulator setup, pressing the A key gives <code>0x1e</code>. The kernel subtracts the first code in the home row and indexes a byte string.</p>
+<pre>n @ 0x1e..=0x26 =&gt;
+    b"asdfghjkl"[(n - 0x1e) as usize],</pre>
+<p>At 0x1e the index is zero. At 0x20 it is two, which selects “d”. Release codes fall outside these ranges and are ignored. Shift is ignored too, so the kernel cannot produce an uppercase A through this path.</p>
+<h2>Why write each byte twice?</h2>
+<p>The visible path stores a character and color in a VGA text cell. The second path sends the same character to QEMU’s debug port. A Python test can read the resulting log without taking screenshots or recognizing pixels.</p>
+<pre>RUST READY &gt; hello</pre>
+<p>The test waits for the prompt, sends one letter, then waits for the accumulated output before sending the next. A stalled test identifies the first missing character. The log verifies the echoed bytes, but it cannot tell you whether the VGA color was correct.</p>
+<aside><h2>Try it yourself</h2><p>In a local copy of console.py, replace the default “hello” with “dad” and rebuild the lab image. Predict the scan codes before running the emulator. Keep the exercise inside QEMU.</p>
+<a href="https://github.com/Ceyit-Amine/key-kernel">Lab source ↗</a> &nbsp; <a href="https://github.com/Ceyit-Amine/key-kernel/blob/main/EVIDENCE.md">Test output ↗</a></aside>
+</article>
+<footer>Read next &nbsp; <a href="docker-diagnosis.html">Why a Running Container Can Still Fail →</a></footer>
+</main></body></html>

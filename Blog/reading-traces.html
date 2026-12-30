@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Did Checkout Spend 97 Milliseconds? | Amine Ben Aouama</title>
+<meta name="description" content="A customer sees one slow checkout. The service sees three calls. Which one deserves the next hour of engineering time? The answer gets easier when we put all three on the same clock.">
+<link rel="stylesheet" href="notes.css">
+</head>
+<body style="--ink:#ffb568">
+<main>
+<nav><a href="../index.html#blog">← All articles</a><a href="../index.html#portfolio">Projects ↗</a></nav>
+<article>
+<header><small>OpenTelemetry &nbsp; / &nbsp; <time datetime="2026-12-30">30 Dec 2026</time></small>
+<h1>Where Did Checkout Spend 97 Milliseconds?</h1><p>A customer sees one slow checkout. The service sees three calls. Which one deserves the next hour of engineering time? The answer gets easier when we put all three on the same clock.</p></header>
+<img width="960" height="480" src="reading-traces.svg" alt="A trace waterfall under a magnifying glass">
+<figure><ol class="times"><li><strong>Lookup</strong><meter min="0" max="97" value="2.42"></meter><span>2.42 ms</span></li><li><strong>Shipping</strong><meter min="0" max="97" value="90.28"></meter><span>90.28 ms</span></li><li><strong>Tax</strong><meter min="0" max="97" value="4.22"></meter><span>4.22 ms</span></li></ol>
+<figcaption>Measured child spans in execution order. Their combined duration is about 96.93 ms. The parent also includes time between operations.</figcaption></figure>
+<h2>Follow one request</h2>
+<p>In Trace clinic, a checkout span encloses three child spans. A span records the beginning and end of a piece of work. The parent ID connects each child to its checkout, even if another request happens to be running at the same time.</p>
+<pre>with tracer.start_as_current_span("checkout"):
+    with tracer.start_as_current_span("shipping"):
+        get_shipping_quote()</pre>
+<p>This sketch shows where a real shipping call would go. The lab uses a controlled sleep in its place. That gives us a known delay to find before we trust the instrumentation.</p>
+<h2>Estimate the payoff first</h2>
+<p>Shipping accounts for roughly 93% of the measured child time. Halving lookup saves about 1.21 ms. Halving shipping saves about 45.14 ms. Both changes sound equally impressive as percentages, but only one would make a large difference here.</p>
+<p>That arithmetic depends on the calls running in sequence. If shipping and tax ran together, a faster tax call might save no time at all. Follow the chain of work that must finish before checkout can return.</p>
+<h2>Compare the metric with the trace</h2>
+<p>The shipping histogram recorded one observation of about 90.12 ms. The span measured 90.28 ms. The timer starts inside the span and stops before recording the metric, so the two intervals have different boundaries.</p>
+<p>One sample tells us what happened once. To decide whether the delay is typical, collect many checkouts and look at the distribution per operation. A mean can hide a small group of painfully slow requests.</p>
+<aside><h2>Try it yourself</h2><p>In demo.py change the shipping delay from .09 to .001 seconds. Rebuild and rerun the demo. Tax should usually become the longest child. Check the measured result before drawing conclusions.</p>
+<a href="https://github.com/Ceyit-Amine/trace-clinic">Lab source ↗</a> &nbsp; <a href="https://github.com/Ceyit-Amine/trace-clinic/blob/main/EVIDENCE.md">Test output ↗</a></aside>
+</article>
+<footer>Read next &nbsp; <a href="retrieval-tests.html">Can You Trust That Refund Citation? →</a></footer>
+</main></body></html>

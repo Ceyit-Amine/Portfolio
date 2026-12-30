@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why a Running Container Can Still Fail | Amine Ben Aouama</title>
+<meta name="description" content="The server thread was running. The page existed. Yet the health check found three faults before it sent a single request. Restarting the container would recreate all three.">
+<link rel="stylesheet" href="notes.css">
+</head>
+<body style="--ink:#65ebcd">
+<main>
+<nav><a href="../index.html#blog">← All articles</a><a href="../index.html#portfolio">Projects ↗</a></nav>
+<article>
+<header><small>Docker &nbsp; / &nbsp; <time datetime="2026-12-30">30 Dec 2026</time></small>
+<h1>Why a Running Container Can Still Fail</h1><p>The server thread was running. The page existed. Yet the health check found three faults before it sent a single request. Restarting the container would recreate all three.</p></header>
+<img width="960" height="480" src="docker-diagnosis.svg" alt="Three stacked containers connected to a service probe">
+<figure><ol class="flow"><li><strong>Read the file</strong><span>Can the service user open index.html?</span></li><li><strong>Resolve the name</strong><span>Does localhost point to loopback?</span></li><li><strong>Match the port</strong><span>Use the port the server actually bound.</span></li><li><strong>Check the response</strong><span>GET / must return the bytes healthy.</span></li></ol>
+<figcaption>Repair bench checks the first three conditions independently. It only sends a request when all three pass.</figcaption></figure>
+<h2>Start inside the container</h2>
+<p>The client and server in this exercise share one container. That makes <code>127.0.0.1</code> the right destination. If you split them into two containers, that same address would point back at the client. Draw the boundary before changing the network configuration.</p>
+<p>From the Repair bench repository, build the image and let the automated repair run. It needs no published port.</p>
+<pre>docker build -t repair-local .
+docker run --rm --network none repair-local</pre>
+<h2>Read the fault list from left to right</h2>
+<p><strong>Permissions.</strong> The page starts with mode <code>000</code>. The process runs as user 10001 and owns the file. Changing the mode to <code>600</code> gives that owner read and write access. Running as root could hide the exact mistake the exercise is designed to reveal.</p>
+<p><strong>Name.</strong> The starting hostname is <code>missing.invalid</code>. The repair changes it to <code>localhost</code>. This lab checks name resolution separately, then sends the HTTP request to the numeric loopback address.</p>
+<p><strong>Port.</strong> The server asks the OS for an available port by binding to zero. The initial check guesses port 1. The recorded listener was 39193, but copying that number into the next run would be another guess. Read <code>server.server_port</code> instead.</p>
+<h2>Prove that the right page answered</h2>
+<pre>(['permissions', 'name', 'port'], [])</pre>
+<p>The empty list means the checks passed, including the body comparison. An unrelated server could also return HTTP 200. Checking for the exact text <code>healthy</code> catches a surprising number of wrong-page mistakes.</p>
+<aside><h2>Try it yourself</h2><p>Change the page content in demo.py to “ready” while leaving the expected bytes alone. Rebuild and repeat. The second list should now contain “body”.</p>
+<a href="https://github.com/Ceyit-Amine/repair-bench">Lab source ↗</a> &nbsp; <a href="https://github.com/Ceyit-Amine/repair-bench/blob/main/EVIDENCE.md">Test output ↗</a></aside>
+</article>
+<footer>Read next &nbsp; <a href="reading-traces.html">Where Did Checkout Spend 97 Milliseconds? →</a></footer>
+</main></body></html>
