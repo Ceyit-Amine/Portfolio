@@ -63,18 +63,18 @@ navigate();
 const search = document.querySelector('.search input');
 const groups = document.querySelectorAll('.topics button');
 const cards = document.querySelectorAll('[data-group]');
-const featured = document.querySelector('.portfolio-items-group');
+
 let group = 'All';
 
 function filterProjects() {
   const query = search.value.trim().toLowerCase();
   let count = 0;
   for (const card of cards) {
-    card.hidden = (group !== 'All' && group !== card.dataset.group) ||
-      !card.textContent.toLowerCase().includes(query);
+    card.hidden = (group !== 'All' && !card.dataset.group.split('|').includes(group)) ||
+      !([card.dataset.group, card.dataset.search, card.textContent].join(' ').toLowerCase().includes(query));
     if (!card.hidden) count++;
   }
-  featured.hidden = !featured.querySelector('[data-group]:not([hidden])');
+
   document.querySelector('.search output').textContent = count + (count === 1 ? ' project' : ' projects');
   document.querySelector('.empty').hidden = count !== 0;
   groups.forEach(button => button.setAttribute('aria-pressed', String(button.textContent === group)));

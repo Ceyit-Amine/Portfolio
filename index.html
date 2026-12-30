@@ -9,7 +9,7 @@
   <meta name="description" content="Explore Amine Ben Aouama’s web applications and 25 engineering labs in AI, distributed systems, databases and infrastructure.">
 
   <!-- Custom CSS Link -->
-  <link rel="stylesheet" href="./asstets/style.css">
+  <link rel="stylesheet" href="./asstets/style.css?v=gallery2">
 
   <!-- Google font link -->
   <link
@@ -427,198 +427,280 @@
     <!-- portfolio section structure -->
     <section class="portfolio page" tabindex="-1">
       <h1 class="section-heading">Portfolio</h1>
-      <p class="intro">Three featured projects and 25 engineering labs. Open a lab on GitHub to see the code and run the tests.</p>
-      <div class="search"><input type="search" aria-label="Search projects" placeholder="Search by project or technology"><output aria-live="polite">28 projects</output></div>
-      <div class="topics" role="group" aria-label="Filter projects"><button aria-pressed="true">All</button>
-<button aria-pressed="false">Featured</button>
-<button aria-pressed="false">Agents &amp; retrieval</button>
-<button aria-pressed="false">Systems &amp; storage</button>
-<button aria-pressed="false">Distributed services</button>
-<button aria-pressed="false">Operations &amp; ML</button>
-<button aria-pressed="false">From scratch</button></div>
-      <div class="portfolio-items-group">
+      <p class="intro">Explore three featured projects and 25 engineering labs. Select a preview for the project or open its test log for recorded results.</p>
+      <div class="search"><input type="search" aria-label="Search projects" placeholder="Search projects or tools"><output aria-live="polite">28 projects</output></div>
+      <div class="topics" role="group" aria-label="Filter projects">
+        <button type="button" aria-pressed="true">All</button>
+        <button type="button" aria-pressed="false">Featured</button>
+        <button type="button" aria-pressed="false">Web Development</button>
+        <button type="button" aria-pressed="false">Security</button>
+        <button type="button" aria-pressed="false">Database</button>
+        <button type="button" aria-pressed="false">UI/UX</button>
+        <button type="button" aria-pressed="false">AI &amp; RAG</button>
+        <button type="button" aria-pressed="false">MCP</button>
+        <button type="button" aria-pressed="false">Docker</button>
+        <button type="button" aria-pressed="false">Kubernetes</button>
+        <button type="button" aria-pressed="false">DevOps</button>
+        <button type="button" aria-pressed="false">Distributed Systems</button>
+        <button type="button" aria-pressed="false">Data &amp; ML</button>
+        <button type="button" aria-pressed="false">Python</button>
+        <button type="button" aria-pressed="false">Rust</button>
+        <button type="button" aria-pressed="false">C</button>
+        <button type="button" aria-pressed="false">Kernel</button>
+        <button type="button" aria-pressed="false">Interpreters</button>
+      </div>
+      <div class="portfolio-items-group gallery">
 
-        <a href="https://ceyit-amine.github.io/Gestionnaire-de-Taches/" target="_blank" rel="noopener noreferrer" class="portfolio-item" data-group="Featured">
+        <a href="https://ceyit-amine.github.io/Gestionnaire-de-Taches/" target="_blank" rel="noopener noreferrer" class="portfolio-item" data-group="Featured|Web Development|UI/UX">
           <img loading="lazy" src="./portfolio/Gestionnaire de Taches/Gestionnaire de Taches.png" alt="" class="item-img">
           <h4 class="item-name">Gestionnaire de tâches</h4>
           <div class="item-icon">
-            <ion-icon name="checkmark-done-outline"></ion-icon>
+            <span aria-hidden="true">↗</span>
           </div>
           <div class="item-category">Web Development</div>
         </a>
 
-        <a href="./portfolio/netkit.html" class="portfolio-item" data-group="Featured" data-project="netkit">
+        <a href="./portfolio/netkit.html" class="portfolio-item" data-group="Featured|Security" data-project="netkit">
           <img loading="lazy" src="./portfolio/netkit/logo_nitkit_project.png" alt="" class="item-img">
           <h4 class="item-name">Netkit HTTP/SSH Lab</h4>
           <div class="item-icon">
-            <ion-icon name="shield-checkmark-outline"></ion-icon>
+            <span aria-hidden="true">↗</span>
           </div>
           <div class="item-category">Security</div>
         </a>
 
-        <a href="./portfolio/library.html" class="portfolio-item" data-group="Featured" data-project="library">
+        <a href="./portfolio/library.html" class="portfolio-item" data-group="Featured|Database|Web Development" data-project="library">
           <img loading="lazy" src="./portfolio/library/Library Management System.jpg" alt="" class="item-img">
           <h4 class="item-name">Library Management System</h4>
           <div class="item-icon">
-            <ion-icon name="server-outline"></ion-icon>
+            <span aria-hidden="true">↗</span>
           </div>
           <div class="item-category">Database</div>
         </a>
-
-
-      </div>
-
-
-      <div class="labs">
-        <article class="lab" data-group="Agents &amp; retrieval">
-          <small>01 / Agents &amp; retrieval</small>
-          <h2><a href="https://github.com/Ceyit-Amine/order-desk">Order desk ↗</a></h2>
+        <article class="lab" data-group="AI &amp; RAG|Python" data-search="Agents &amp; retrieval Python Question Intent router Order tool Receipt agent" data-tone="0">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/order-desk" aria-label="Order desk on GitHub">
+            <div class="scene" aria-hidden="true"><div class="chat"><strong>Order support</strong><span>Track order A101</span><b>✓ &nbsp; A101 is in transit</b></div></div>
+            <span class="item-name">Order desk</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">AI &amp; RAG</span>
+          </a></h2>
+          <footer><span>Order desk</span><a href="https://github.com/Ceyit-Amine/order-desk/blob/main/EVIDENCE.md" aria-label="Order desk test log">Test log ↗</a></footer>
           <p>Route order questions and reject missing IDs.</p>
-          <footer><span>Python</span><a href="https://github.com/Ceyit-Amine/order-desk/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
-        <article class="lab" data-group="Agents &amp; retrieval">
-          <small>02 / Agents &amp; retrieval</small>
-          <h2><a href="https://github.com/Ceyit-Amine/mcp-counter">MCP counter ↗</a></h2>
+        <article class="lab" data-group="MCP|AI &amp; RAG|Python|Docker" data-search="Agents &amp; retrieval Python + mcp Client MCP session FastMCP Fixtures model context protocol" data-tone="3">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/mcp-counter" aria-label="MCP counter on GitHub">
+            <div class="scene" aria-hidden="true"><div class="shell"><div class="window"><i></i><i></i><i></i>MCP · stdio</div><div>$ list_tools</div><div>  order   policy</div><div>&gt; order(&quot;A101&quot;)</div><div>  shipped</div></div></div>
+            <span class="item-name">MCP counter</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">MCP</span>
+          </a></h2>
+          <footer><span>MCP counter</span><a href="https://github.com/Ceyit-Amine/mcp-counter/blob/main/EVIDENCE.md" aria-label="MCP counter test log">Test log ↗</a></footer>
           <p>Serve order and policy tools over stdio.</p>
-          <footer><span>Python + mcp</span><a href="https://github.com/Ceyit-Amine/mcp-counter/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
-        <article class="lab" data-group="Agents &amp; retrieval">
-          <small>03 / Agents &amp; retrieval</small>
-          <h2><a href="https://github.com/Ceyit-Amine/policy-search">Policy search ↗</a></h2>
+        <article class="lab" data-group="AI &amp; RAG|Python" data-search="Agents &amp; retrieval Python Question TF IDF Ranked passages Extract RAG" data-tone="6">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/policy-search" aria-label="Policy search on GitHub">
+            <div class="scene" aria-hidden="true"><div class="paper"><strong>Refund policy</strong><div>⌕ &nbsp; damaged photo</div><p><b>[R2]</b> Damaged items require a photo within seven days.</p></div></div>
+            <span class="item-name">Policy search</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">AI &amp; RAG</span>
+          </a></h2>
+          <footer><span>Policy search</span><a href="https://github.com/Ceyit-Amine/policy-search/blob/main/EVIDENCE.md" aria-label="Policy search test log">Test log ↗</a></footer>
           <p>Answer refund questions with cited passages.</p>
-          <footer><span>Python</span><a href="https://github.com/Ceyit-Amine/policy-search/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
-        <article class="lab" data-group="Agents &amp; retrieval">
-          <small>04 / Agents &amp; retrieval</small>
-          <h2><a href="https://github.com/Ceyit-Amine/billing-handoff">Billing handoff ↗</a></h2>
+        <article class="lab" data-group="AI &amp; RAG|Python|Docker" data-search="Agents &amp; retrieval Python + openai-agents Support SDK handoff Billing Simulation OpenAI" data-tone="2">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/billing-handoff" aria-label="Billing handoff on GitHub">
+            <div class="scene" aria-hidden="true"><div class="flow"><strong>Refund handoff</strong><div><b>Support</b><em>→</em><b>Billing</b></div><small>A101 &nbsp; / &nbsp; 1,000¢ preview only</small></div></div>
+            <span class="item-name">Billing handoff</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">AI &amp; RAG</span>
+          </a></h2>
+          <footer><span>Billing handoff</span><a href="https://github.com/Ceyit-Amine/billing-handoff/blob/main/EVIDENCE.md" aria-label="Billing handoff test log">Test log ↗</a></footer>
           <p>Transfer refund requests to a specialist.</p>
-          <footer><span>Python + openai-agents</span><a href="https://github.com/Ceyit-Amine/billing-handoff/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
-        <article class="lab" data-group="Agents &amp; retrieval">
-          <small>05 / Agents &amp; retrieval</small>
-          <h2><a href="https://github.com/Ceyit-Amine/agent-arithmetic">Agent arithmetic ↗</a></h2>
+        <article class="lab" data-group="AI &amp; RAG|Docker|Python" data-search="Agents &amp; retrieval Docker + smolagents Prompt Mock models Isolated agents Total smolagents" data-tone="5">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/agent-arithmetic" aria-label="Agent arithmetic on GitHub">
+            <div class="scene" aria-hidden="true"><div class="ticket"><strong>Agent arithmetic</strong><div><span>Code agent</span><b>850¢</b></div><div><span>Tool call</span><b>850¢</b></div></div></div>
+            <span class="item-name">Agent arithmetic</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">AI &amp; RAG</span>
+          </a></h2>
+          <footer><span>Agent arithmetic</span><a href="https://github.com/Ceyit-Amine/agent-arithmetic/blob/main/EVIDENCE.md" aria-label="Agent arithmetic test log">Test log ↗</a></footer>
           <p>Compare code and structured calculation paths.</p>
-          <footer><span>Docker + smolagents</span><a href="https://github.com/Ceyit-Amine/agent-arithmetic/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
-        <article class="lab" data-group="Systems &amp; storage">
-          <small>06 / Systems &amp; storage</small>
-          <h2><a href="https://github.com/Ceyit-Amine/short-links">Short links ↗</a></h2>
+        <article class="lab" data-group="Web Development|Database|Python" data-search="Systems &amp; storage Python HTTP API LRU cache SQLite API SQLite" data-tone="2">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/short-links" aria-label="Short links on GitHub">
+            <div class="scene" aria-hidden="true"><div class="chart"><strong>Short links · 120 requests</strong><div><span>Cache hit</span><i style="--width:90%"></i><b>108</b></div><div><span>Miss</span><i style="--width:10%"></i><b>12</b></div></div></div>
+            <span class="item-name">Short links</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">Web Development</span>
+          </a></h2>
+          <footer><span>Short links</span><a href="https://github.com/Ceyit-Amine/short-links/blob/main/EVIDENCE.md" aria-label="Short links test log">Test log ↗</a></footer>
           <p>Shorten and resolve local URLs under load.</p>
-          <footer><span>Python</span><a href="https://github.com/Ceyit-Amine/short-links/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
-        <article class="lab" data-group="Systems &amp; storage">
-          <small>07 / Systems &amp; storage</small>
-          <h2><a href="https://github.com/Ceyit-Amine/worker-pool">Worker pool ↗</a></h2>
+        <article class="lab" data-group="Distributed Systems|Python" data-search="Systems &amp; storage Python Arrival stream Dispatcher Workers Timeline load balancer" data-tone="5">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/worker-pool" aria-label="Worker pool on GitHub">
+            <div class="scene" aria-hidden="true"><div class="chart"><strong>Worker latency · p95 ticks</strong><div><span>Round robin</span><i style="--width:100%"></i><b>393</b></div><div><span>Least busy</span><i style="--width:31%"></i><b>123</b></div></div></div>
+            <span class="item-name">Worker pool</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">Distributed Systems</span>
+          </a></h2>
+          <footer><span>Worker pool</span><a href="https://github.com/Ceyit-Amine/worker-pool/blob/main/EVIDENCE.md" aria-label="Worker pool test log">Test log ↗</a></footer>
           <p>Balance overlapping requests with a slow worker.</p>
-          <footer><span>Python</span><a href="https://github.com/Ceyit-Amine/worker-pool/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
-        <article class="lab" data-group="Systems &amp; storage">
-          <small>08 / Systems &amp; storage</small>
-          <h2><a href="https://github.com/Ceyit-Amine/replica-log">Replica log ↗</a></h2>
-          <p>Recover a replicated key-value journal.</p>
-          <footer><span>Rust + Cargo</span><a href="https://github.com/Ceyit-Amine/replica-log/blob/main/EVIDENCE.md">Test log</a></footer>
+        <article class="lab" data-group="Rust|Database|Docker" data-search="Systems &amp; storage Rust + Cargo Command Primary journal Replica Replay key value" data-tone="1">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/replica-log" aria-label="Replica log on GitHub">
+            <div class="scene" aria-hidden="true"><div class="shell"><div class="window"><i></i><i></i><i></i>Rust · journal</div><div>$ kv scratch put sku green</div><div>$ kv scratch get sku</div><div>green</div></div></div>
+            <span class="item-name">Replica log</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">Rust</span>
+          </a></h2>
+          <footer><span>Replica log</span><a href="https://github.com/Ceyit-Amine/replica-log/blob/main/EVIDENCE.md" aria-label="Replica log test log">Test log ↗</a></footer>
+          <p>Recover a replicated key value journal.</p>
         </article>
-        <article class="lab" data-group="Systems &amp; storage">
-          <small>09 / Systems &amp; storage</small>
-          <h2><a href="https://github.com/Ceyit-Amine/commit-quorum">Commit quorum ↗</a></h2>
-          <p>Check when a PostgreSQL write becomes visible across three nodes.</p>
-          <footer><span>Docker + PostgreSQL 17</span><a href="https://github.com/Ceyit-Amine/commit-quorum/blob/main/EVIDENCE.md">Test log</a></footer>
+        <article class="lab" data-group="Database|Distributed Systems|Docker" data-search="Systems &amp; storage Docker + PostgreSQL 17 SQL client Primary Synchronous replicas Reader PostgreSQL" data-tone="4">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/commit-quorum" aria-label="Commit quorum on GitHub">
+            <div class="scene" aria-hidden="true"><div class="tree"><strong>SQL replication</strong><b>Primary · 22</b><div><span>East · 22</span><span>West · 22</span></div></div></div>
+            <span class="item-name">Commit quorum</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">Database</span>
+          </a></h2>
+          <footer><span>Commit quorum</span><a href="https://github.com/Ceyit-Amine/commit-quorum/blob/main/EVIDENCE.md" aria-label="Commit quorum test log">Test log ↗</a></footer>
+          <p>Probe distributed SQL visibility across three nodes.</p>
         </article>
-        <article class="lab" data-group="Systems &amp; storage">
-          <small>10 / Systems &amp; storage</small>
-          <h2><a href="https://github.com/Ceyit-Amine/isolation-lab">Isolation lab ↗</a></h2>
+        <article class="lab" data-group="Database|Docker|Python" data-search="Systems &amp; storage Docker + PostgreSQL Two sessions PostgreSQL Balances PostgreSQL" data-tone="0">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/isolation-lab" aria-label="Isolation lab on GitHub">
+            <div class="scene" aria-hidden="true"><div class="ticket"><strong>Concurrent writes</strong><div><span>Stale read</span><b>10 → 12 → 11</b></div><div><span>Atomic update</span><b>10 → 12 → 13</b></div></div></div>
+            <span class="item-name">Isolation lab</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">Database</span>
+          </a></h2>
+          <footer><span>Isolation lab</span><a href="https://github.com/Ceyit-Amine/isolation-lab/blob/main/EVIDENCE.md" aria-label="Isolation lab test log">Test log ↗</a></footer>
           <p>Reproduce stale writes and changing reads.</p>
-          <footer><span>Docker + PostgreSQL</span><a href="https://github.com/Ceyit-Amine/isolation-lab/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
-        <article class="lab" data-group="Distributed services">
-          <small>11 / Distributed services</small>
-          <h2><a href="https://github.com/Ceyit-Amine/receipt-queue">Receipt queue ↗</a></h2>
+        <article class="lab" data-group="Distributed Systems|Docker|Python" data-search="Distributed services Docker + pika Publisher RabbitMQ Failed worker Replacement RabbitMQ" data-tone="4">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/receipt-queue" aria-label="Receipt queue on GitHub">
+            <div class="scene" aria-hidden="true"><div class="flow"><strong>RabbitMQ</strong><div><b>Job 71</b><em>→</em><b>Retry</b><em>→</em><b>ACK</b></div><small>0 messages remaining</small></div></div>
+            <span class="item-name">Receipt queue</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">Distributed Systems</span>
+          </a></h2>
+          <footer><span>Receipt queue</span><a href="https://github.com/Ceyit-Amine/receipt-queue/blob/main/EVIDENCE.md" aria-label="Receipt queue test log">Test log ↗</a></footer>
           <p>Recover an unacknowledged job.</p>
-          <footer><span>Docker + pika</span><a href="https://github.com/Ceyit-Amine/receipt-queue/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
-        <article class="lab" data-group="Distributed services">
-          <small>12 / Distributed services</small>
-          <h2><a href="https://github.com/Ceyit-Amine/corner-shop">Corner shop ↗</a></h2>
+        <article class="lab" data-group="Web Development|Distributed Systems|Python" data-search="Distributed services Python Checkout Inventory Payment Receipt microservices" data-tone="0">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/corner-shop" aria-label="Corner shop on GitHub">
+            <div class="scene" aria-hidden="true"><div class="ticket"><strong>Checkout #01</strong><div><span>2 × $6.25</span><b>$12.50</b></div><div><span>Payment</span><b>Simulated</b></div></div></div>
+            <span class="item-name">Corner shop</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">Web Development</span>
+          </a></h2>
+          <footer><span>Corner shop</span><a href="https://github.com/Ceyit-Amine/corner-shop/blob/main/EVIDENCE.md" aria-label="Corner shop test log">Test log ↗</a></footer>
           <p>Trace checkout through three local services.</p>
-          <footer><span>Python</span><a href="https://github.com/Ceyit-Amine/corner-shop/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
-        <article class="lab" data-group="Distributed services">
-          <small>13 / Distributed services</small>
-          <h2><a href="https://github.com/Ceyit-Amine/trace-clinic">Trace clinic ↗</a></h2>
+        <article class="lab" data-group="DevOps|Docker|Python" data-search="Distributed services Python + OpenTelemetry Request Child spans Histogram Diagnosis OpenTelemetry" data-tone="3">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/trace-clinic" aria-label="Trace clinic on GitHub">
+            <div class="scene" aria-hidden="true"><div class="chart"><strong>Checkout trace · ms</strong><div><span>Lookup</span><i style="--width:3%"></i><b>2.4</b></div><div><span>Shipping</span><i style="--width:100%"></i><b>90.3</b></div><div><span>Tax</span><i style="--width:5%"></i><b>4.2</b></div></div></div>
+            <span class="item-name">Trace clinic</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">DevOps</span>
+          </a></h2>
+          <footer><span>Trace clinic</span><a href="https://github.com/Ceyit-Amine/trace-clinic/blob/main/EVIDENCE.md" aria-label="Trace clinic test log">Test log ↗</a></footer>
           <p>Locate a bottleneck with telemetry.</p>
-          <footer><span>Python + OpenTelemetry</span><a href="https://github.com/Ceyit-Amine/trace-clinic/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
-        <article class="lab" data-group="Distributed services">
-          <small>14 / Distributed services</small>
-          <h2><a href="https://github.com/Ceyit-Amine/durable-delivery">Durable delivery ↗</a></h2>
+        <article class="lab" data-group="Distributed Systems|Docker|Python" data-search="Distributed services Python + Temporal CLI Workflow Activity Retry timer Receipt Temporal" data-tone="6">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/durable-delivery" aria-label="Durable delivery on GitHub">
+            <div class="scene" aria-hidden="true"><div class="flow"><strong>Temporal retries</strong><div><b>01 ×</b><em>→</em><b>02 ×</b><em>→</em><b>03 ✓</b></div><small>Delivery recovered</small></div></div>
+            <span class="item-name">Durable delivery</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">Distributed Systems</span>
+          </a></h2>
+          <footer><span>Durable delivery</span><a href="https://github.com/Ceyit-Amine/durable-delivery/blob/main/EVIDENCE.md" aria-label="Durable delivery test log">Test log ↗</a></footer>
           <p>Recover a failed delivery activity.</p>
-          <footer><span>Python + Temporal CLI</span><a href="https://github.com/Ceyit-Amine/durable-delivery/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
-        <article class="lab" data-group="Distributed services">
-          <small>15 / Distributed services</small>
-          <h2><a href="https://github.com/Ceyit-Amine/gossip-network">Gossip network ↗</a></h2>
+        <article class="lab" data-group="Distributed Systems|Python" data-search="Distributed services Python Broadcast Neighbors Anti entropy Replicas Maelstrom" data-tone="2">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/gossip-network" aria-label="Gossip network on GitHub">
+            <div class="scene" aria-hidden="true"><div class="network"><strong>Broadcast recovery</strong><div>7<span></span>7<i></i>9<span></span>9</div><small>After repair &nbsp; · &nbsp; all nodes hold {7, 9}</small></div></div>
+            <span class="item-name">Gossip network</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">Distributed Systems</span>
+          </a></h2>
+          <footer><span>Gossip network</span><a href="https://github.com/Ceyit-Amine/gossip-network/blob/main/EVIDENCE.md" aria-label="Gossip network test log">Test log ↗</a></footer>
           <p>Converge after a network partition.</p>
-          <footer><span>Python</span><a href="https://github.com/Ceyit-Amine/gossip-network/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
-        <article class="lab" data-group="Operations &amp; ML">
-          <small>16 / Operations &amp; ML</small>
-          <h2><a href="https://github.com/Ceyit-Amine/repair-bench">Repair bench ↗</a></h2>
+        <article class="lab" data-group="Docker|DevOps|Python" data-search="Operations &amp; ML Docker Filesystem Listener DNS HTTP check Linux networking" data-tone="6">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/repair-bench" aria-label="Repair bench on GitHub">
+            <div class="scene" aria-hidden="true"><div class="shell"><div class="window"><i></i><i></i><i></i>Docker · repair bench</div><div>$ chmod 600 index.html</div><div>✓ permissions   ✓ DNS</div><div>✓ port          HTTP 200</div></div></div>
+            <span class="item-name">Repair bench</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">Docker</span>
+          </a></h2>
+          <footer><span>Repair bench</span><a href="https://github.com/Ceyit-Amine/repair-bench/blob/main/EVIDENCE.md" aria-label="Repair bench test log">Test log ↗</a></footer>
           <p>Diagnose broken Linux container configuration.</p>
-          <footer><span>Docker</span><a href="https://github.com/Ceyit-Amine/repair-bench/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
-        <article class="lab" data-group="Operations &amp; ML">
-          <small>17 / Operations &amp; ML</small>
-          <h2><a href="https://github.com/Ceyit-Amine/sales-pipeline">Sales pipeline ↗</a></h2>
+        <article class="lab" data-group="Data &amp; ML|Database|DevOps|Docker|Python" data-search="Operations &amp; ML Python + Terraform CSV Validation SQLite Terraform plan Terraform SQL" data-tone="2">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/sales-pipeline" aria-label="Sales pipeline on GitHub">
+            <div class="scene" aria-hidden="true"><div class="ticket"><strong>Sales pipeline</strong><div><span>East / West</span><b>$3.00 / $5.00</b></div><div><span>Terraform</span><b>+1 plan only</b></div></div></div>
+            <span class="item-name">Sales pipeline</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">Data &amp; ML</span>
+          </a></h2>
+          <footer><span>Sales pipeline</span><a href="https://github.com/Ceyit-Amine/sales-pipeline/blob/main/EVIDENCE.md" aria-label="Sales pipeline test log">Test log ↗</a></footer>
           <p>Aggregate sales and plan local infrastructure.</p>
-          <footer><span>Python + Terraform</span><a href="https://github.com/Ceyit-Amine/sales-pipeline/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
-        <article class="lab" data-group="Operations &amp; ML">
-          <small>18 / Operations &amp; ML</small>
-          <h2><a href="https://github.com/Ceyit-Amine/pod-simulator">Pod simulator ↗</a></h2>
+        <article class="lab" data-group="Kubernetes|DevOps|Python" data-search="Operations &amp; ML Python simulation Pod spec Scheduler Simulated kubelet Status Kubernetes simulation" data-tone="5">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/pod-simulator" aria-label="Pod simulator on GitHub">
+            <div class="scene" aria-hidden="true"><div class="ticket"><strong>Kubernetes simulation</strong><div><span>Pod 01</span><b>● Ready</b></div><div><span>Pod 02</span><b>Pending · CPU</b></div></div></div>
+            <span class="item-name">Pod simulator</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">Kubernetes</span>
+          </a></h2>
+          <footer><span>Pod simulator</span><a href="https://github.com/Ceyit-Amine/pod-simulator/blob/main/EVIDENCE.md" aria-label="Pod simulator test log">Test log ↗</a></footer>
           <p>Simulate pod scheduling and readiness locally.</p>
-          <footer><span>Python simulation</span><a href="https://github.com/Ceyit-Amine/pod-simulator/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
-        <article class="lab" data-group="Operations &amp; ML">
-          <small>19 / Operations &amp; ML</small>
-          <h2><a href="https://github.com/Ceyit-Amine/canary-gate">Canary gate ↗</a></h2>
+        <article class="lab" data-group="DevOps|Web Development|Python" data-search="Operations &amp; ML Python Requests Weighted router Two releases Gate canary" data-tone="1">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/canary-gate" aria-label="Canary gate on GitHub">
+            <div class="scene" aria-hidden="true"><div class="chart"><strong>Canary rollback · ms</strong><div><span>Stable v1</span><i style="--width:8%"></i><b>4.72</b></div><div><span>Canary v2</span><i style="--width:100%"></i><b>56.81</b></div></div></div>
+            <span class="item-name">Canary gate</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">DevOps</span>
+          </a></h2>
+          <footer><span>Canary gate</span><a href="https://github.com/Ceyit-Amine/canary-gate/blob/main/EVIDENCE.md" aria-label="Canary gate test log">Test log ↗</a></footer>
           <p>Roll traffic back after a latency regression.</p>
-          <footer><span>Python</span><a href="https://github.com/Ceyit-Amine/canary-gate/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
-        <article class="lab" data-group="Operations &amp; ML">
-          <small>20 / Operations &amp; ML</small>
-          <h2><a href="https://github.com/Ceyit-Amine/model-ledger">Model ledger ↗</a></h2>
+        <article class="lab" data-group="Data &amp; ML|Docker|Python" data-search="Operations &amp; ML Python + MLflow Seeded dataset Split Two fits MLflow MLflow" data-tone="4">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/model-ledger" aria-label="Model ledger on GitHub">
+            <div class="scene" aria-hidden="true"><div class="chart"><strong>MLflow · validation MAE</strong><div><span>Baseline</span><i style="--width:100%"></i><b>85.08</b></div><div><span>Linear</span><i style="--width:1%"></i><b>0.54</b></div></div></div>
+            <span class="item-name">Model ledger</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">Data &amp; ML</span>
+          </a></h2>
+          <footer><span>Model ledger</span><a href="https://github.com/Ceyit-Amine/model-ledger/blob/main/EVIDENCE.md" aria-label="Model ledger test log">Test log ↗</a></footer>
           <p>Compare tracked regression experiments.</p>
-          <footer><span>Python + MLflow</span><a href="https://github.com/Ceyit-Amine/model-ledger/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
-        <article class="lab" data-group="From scratch">
-          <small>21 / From scratch</small>
-          <h2><a href="https://github.com/Ceyit-Amine/object-vault">Object vault ↗</a></h2>
-          <p>Track edits through content-addressed snapshots.</p>
-          <footer><span>Python</span><a href="https://github.com/Ceyit-Amine/object-vault/blob/main/EVIDENCE.md">Test log</a></footer>
+        <article class="lab" data-group="DevOps|Python" data-search="From scratch Python Files Blobs Trees Commit Git" data-tone="1">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/object-vault" aria-label="Object vault on GitHub">
+            <div class="scene" aria-hidden="true"><div class="shell"><div class="window"><i></i><i></i><i></i>Object vault</div><div>notes   b982e0a4  reused</div><div>src/app a6f10cf8  changed</div><div>commit  ca01e2fa  changed</div></div></div>
+            <span class="item-name">Object vault</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">DevOps</span>
+          </a></h2>
+          <footer><span>Object vault</span><a href="https://github.com/Ceyit-Amine/object-vault/blob/main/EVIDENCE.md" aria-label="Object vault test log">Test log ↗</a></footer>
+          <p>Track edits through content addressed snapshots.</p>
         </article>
-        <article class="lab" data-group="From scratch">
-          <small>22 / From scratch</small>
-          <h2><a href="https://github.com/Ceyit-Amine/gradient-studio">Gradient studio ↗</a></h2>
+        <article class="lab" data-group="Data &amp; ML|Python" data-search="From scratch Python Inputs Hidden layer Loss Backpropagation neural network XOR" data-tone="4">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/gradient-studio" aria-label="Gradient studio on GitHub">
+            <div class="scene" aria-hidden="true"><div class="training"><strong>Gradient studio</strong><img alt="" loading="lazy" src="./asstets/loss.svg"></div></div>
+            <span class="item-name">Gradient studio</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">Data &amp; ML</span>
+          </a></h2>
+          <footer><span>Gradient studio</span><a href="https://github.com/Ceyit-Amine/gradient-studio/blob/main/EVIDENCE.md" aria-label="Gradient studio test log">Test log ↗</a></footer>
           <p>Train a neural network with scalar autodiff.</p>
-          <footer><span>Python</span><a href="https://github.com/Ceyit-Amine/gradient-studio/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
-        <article class="lab" data-group="From scratch">
-          <small>23 / From scratch</small>
-          <h2><a href="https://github.com/Ceyit-Amine/page-tree">Page tree ↗</a></h2>
-          <p>Persist rows in a paged B+ tree.</p>
-          <footer><span>Docker + GCC 14 (C17)</span><a href="https://github.com/Ceyit-Amine/page-tree/blob/main/EVIDENCE.md">Test log</a></footer>
+        <article class="lab" data-group="C|Database|Docker" data-search="From scratch Docker + GCC 14 (C17) Insert Root index Leaf pages Disk B+ tree" data-tone="0">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/page-tree" aria-label="Page tree on GitHub">
+            <div class="scene" aria-hidden="true"><div class="tree"><strong>B+ tree · C</strong><b>Root index</b><div><span>9 leaves</span><span>67 rows</span></div></div></div>
+            <span class="item-name">Page tree</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">C</span>
+          </a></h2>
+          <footer><span>Page tree</span><a href="https://github.com/Ceyit-Amine/page-tree/blob/main/EVIDENCE.md" aria-label="Page tree test log">Test log ↗</a></footer>
+          <p>Persist rows in a paged B plus tree.</p>
         </article>
-        <article class="lab" data-group="From scratch">
-          <small>24 / From scratch</small>
-          <h2><a href="https://github.com/Ceyit-Amine/little-lox">Little Lox ↗</a></h2>
+        <article class="lab" data-group="Interpreters|Python" data-search="From scratch Python Tokens Parser AST Evaluator Lox" data-tone="3">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/little-lox" aria-label="Little Lox on GitHub">
+            <div class="scene" aria-hidden="true"><div class="shell"><div class="window"><i></i><i></i><i></i>Little Lox</div><div>&gt; print 2 + 3 * 4;</div><div>14</div><div>&gt; print (2 + 3) * 4;</div><div>20</div></div></div>
+            <span class="item-name">Little Lox</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">Interpreters</span>
+          </a></h2>
+          <footer><span>Little Lox</span><a href="https://github.com/Ceyit-Amine/little-lox/blob/main/EVIDENCE.md" aria-label="Little Lox test log">Test log ↗</a></footer>
           <p>Interpret a small Lox dialect.</p>
-          <footer><span>Python</span><a href="https://github.com/Ceyit-Amine/little-lox/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
-        <article class="lab" data-group="From scratch">
-          <small>25 / From scratch</small>
-          <h2><a href="https://github.com/Ceyit-Amine/key-kernel">Key kernel ↗</a></h2>
+        <article class="lab" data-group="Kernel|Rust|Docker" data-search="From scratch Docker + QEMU + Rust Multiboot Rust entry VGA PS2 polling OS QEMU i386" data-tone="6">
+          <h2><a class="cover" href="https://github.com/Ceyit-Amine/key-kernel" aria-label="Key kernel on GitHub">
+            <div class="scene" aria-hidden="true"><div class="kernel"><small>QEMU / i386</small><strong>RUST READY &gt; rust<span>_</span></strong></div></div>
+            <span class="item-name">Key kernel</span><span class="item-icon" aria-hidden="true">↗</span>
+            <span class="item-category">Kernel</span>
+          </a></h2>
+          <footer><span>Key kernel</span><a href="https://github.com/Ceyit-Amine/key-kernel/blob/main/EVIDENCE.md" aria-label="Key kernel test log">Test log ↗</a></footer>
           <p>Boot a freestanding Rust kernel in an emulator.</p>
-          <footer><span>Docker + QEMU + Rust</span><a href="https://github.com/Ceyit-Amine/key-kernel/blob/main/EVIDENCE.md">Test log</a></footer>
         </article>
       </div>
       <p class="empty" hidden>No projects found. <button>Clear filters</button></p>
@@ -720,7 +802,7 @@
 
 
   <!-- Custom JS Link -->
-  <script src="./asstets/script.js"></script>
+  <script src="./asstets/script.js?v=gallery2"></script>
 
   <!-- ionicon CDN -->
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
