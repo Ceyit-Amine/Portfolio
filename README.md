@@ -1,4 +1,4 @@
-# Amine Ben Aouama · Engineering portfolio
+# Amine · Engineering portfolio
 
 [Portfolio](https://ceyit-amine.github.io/Portfolio/#portfolio) · [Blog](https://ceyit-amine.github.io/Portfolio/#blog) · [Résumé](https://ceyit-amine.github.io/Portfolio/#resume) · [Contact](https://ceyit-amine.github.io/Portfolio/#contact)
 
