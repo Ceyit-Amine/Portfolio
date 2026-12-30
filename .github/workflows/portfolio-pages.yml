@@ -5,6 +5,12 @@ on:
     branches: [main]
     paths: ['index.html', 'asstets/**', 'Blog/**', 'portfolio/**']
   workflow_dispatch:
+    inputs:
+      runner:
+        description: GitHub-hosted runner for this release
+        type: choice
+        default: ubuntu-slim
+        options: [ubuntu-slim, ubuntu-24.04-arm, ubuntu-latest]
 
 permissions:
   contents: read
@@ -18,7 +24,7 @@ concurrency:
 jobs:
   publish:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04-arm
+    runs-on: ${{ inputs.runner == 'ubuntu-latest' && 'ubuntu-latest' || inputs.runner == 'ubuntu-24.04-arm' && 'ubuntu-24.04-arm' || 'ubuntu-slim' }}
     timeout-minutes: 10
     environment:
       name: github-pages
